@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Quiz Game</title>
+  </head>
+  <body>
+    <div class="container">
+        <!-- start screen -->
+        <div class="screen active" id="start-screen">
+            <h2>Quiz Game</h2>
+            <p>Test your knowledge with this quiz</p>
+            <button id="start-btn">Start Quiz</button>
+        </div>
+
+
+        <!-- quiz screen -->
+        <div class="screen" id="quiz-screen">
+            <div class="quiz-header">
+                <h2 id="question-text"></h2>
+                <div class="quiz-info">
+                    <p>Question : <span id="current-question"></span> of <span id="total-questions"></span></p>
+                    <p>Score : <span id="score">0</span></p>
+                </div>
+                <div id="answers-container" class="answers-container">
+                    <!-- answers will be dynamically added here -->
+                </div>
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- result screen -->
+        <div class="screen" id="result-screen">
+            <h2>Quiz Results</h2>
+            <p>Your final score is: <span id="final-score">0</span></p>
+            <button id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
