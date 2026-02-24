@@ -64,3 +64,58 @@ button {
     font-size: 16px;
     margin-top: 20px;
 }
+
+.quiz-info{
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+#answers-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.answer-btn{
+    background-color: #3498db1f;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    border: 1px solid #3498db;
+    transition: all 0.3s ease;
+}
+
+.answer-btn:hover{
+    background-color: #266fa05c;
+    border: 1px solid #194767;
+}
+
+.answer-btn.correct{
+    background-color:#e6fff0 ;
+    border-color:#a3f0c4 ;
+    color: #28a745;
+}
+
+.answer-btn.incorrect{
+    background-color:#fff0f0 ;
+    border-color: #ffbdbd;
+    color: #dc3545;
+}
+
+.progress-bar{
+    height: 10px;
+    background-color:#3498db1f ;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress{
+    height: 100%;
+    background-color: #3498db;
+    width: 0%;
+    transition: width 0.3s ease;
+}
