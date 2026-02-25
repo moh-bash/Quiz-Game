@@ -15,35 +15,23 @@ const restartButton = document.getElementById("restart-btn");
 const progressBar = document.getElementById("progress");
 
 // quiz data
-const quizData = [
-    {
-        question: "What is the capital of France?",
-        answers: [
-            { text: "Berlin", correct: false },
-            { text: "Madrid", correct: false },
-            { text: "Paris", correct: true },
-            { text: "Rome", correct: false }
-        ]
-    },
-    {
-        question: "Which planet is known as the Red Planet?",
-        answers: [
-            { text: "Earth", correct: false },
-            { text: "Mars", correct: true },
-            { text: "Jupiter", correct: false },
-            { text: "Saturn", correct: false }
-        ]
-    },
-    {
-        question: "What is the largest ocean on Earth?",
-        answers: [
-            { text: "Atlantic Ocean", correct: false },
-            { text: "Indian Ocean", correct: false },
-            { text: "Arctic Ocean", correct: false },
-            { text: "Pacific Ocean", correct: true }
-        ]
-    }
-];
+let quizData = [];
+fetch("https://islamicquiz.i8x.net/api/categories/1/questions?page=1&limit=20")
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        quizData = data.questions.map(item => ({
+            question: item.q,
+            answers: item.answers.map(ans => ({
+                text: ans.answer,
+                correct: ans.t,
+            })),
+            totalQuez: data.limit,
+        }));
+        totalQuestionsSpan.textContent = data.limit;
+    });
+
+
 
 // quiz state
 let currentQuestionIndex = 0;
@@ -91,14 +79,14 @@ function selectAnswer(e){
     if(answersDisabled) return;
     answersDisabled = true;
     const selectedButton = e.target;
-    const correct = selectedButton.dataset.correct === "true";
+    const correct = selectedButton.dataset.correct === "1";
     if(correct){
         score++;
         scoreSpan.textContent = score;
     }
     Array.from(answrContainer.children).forEach(button => {
         button.disabled = true;
-        if(button.dataset.correct === "true"){
+        if(button.dataset.correct === "1"){
             button.classList.add("correct");
         } else {
             button.classList.add("incorrect");
